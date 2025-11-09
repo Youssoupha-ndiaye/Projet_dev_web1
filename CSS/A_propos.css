@@ -1,0 +1,246 @@
+body {
+    background-color: rgb(131, 234, 131);
+}
+
+header {
+    top: 0;
+    width: auto;
+    height: auto;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-family: 'lily script one';
+    z-index: 100;
+    gap: 750px;
+    background-image: url('../images/etudiants.jpg');
+}
+
+
+.logo {
+    display: flex;
+    display: inline-block;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.logo-img {
+    width: 100px;
+    height: auto;
+    margin-bottom: 5px;
+    border-radius: 15px;
+}
+
+.logo-texte {
+    width: 100px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+
+}
+
+.logo-texte span {
+    color: #478906;
+}
+
+.centre {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+    font-size: 60px;
+    color: white;
+}
+
+nav ul {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 25px;
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    padding: 10px 10px;
+    margin: 0;
+    width: 250px;
+    margin-right: 25px;
+}
+
+nav{
+  padding-left: 100px;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+    font-family: Arial, sans-serif;
+    margin-right: 15px;
+}
+
+nav a:hover {
+    color: rgb(30, 249, 30);
+}
+
+
+.t1 {
+    font-family: "Lily Script One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 40px;
+    color: white;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.nom1 {
+    font-family: "Lily Script One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    text-align: start;
+    color: white;
+    font-size: 20px;
+}
+
+.nom2 {
+    font-family: "Lily Script One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    text-align: start;
+    color: rgb(4, 97, 4);
+    font-size: 20px;
+}
+
+.nomA {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+
+.t2 {
+    text-align: right;
+    font-family: "Lily Script One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+    font-size: 45px;
+}
+
+.myr {
+    font-family: "Lily Script One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: rgb(4, 97, 4);
+    font-size: 45px;
+}
+
+.bloc1 {
+    text-align: left;
+    font-family: "Libre Caslon Text", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    width: 400px;
+    margin-left: auto;
+    margin-right: 70px;
+}
+
+.im1 {
+    border-radius: 20px;
+}
+
+.span {
+    display: inline-block;
+    width: 1200px;
+    text-align: end;
+    margin-top: -150px;
+}
+
+.t2 {
+    font-size: 45px;
+    text-align: center;
+}
+
+
+.im2 {
+    border-radius: 130px;
+}
+
+.bloc2 {
+    text-align: left;
+    font-family: "Libre Caslon Text", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    width: 700px;
+    margin-left: auto;
+    margin-right: 30px;
+    position: relative;
+    top: -400px;
+}
+
+.t3 {
+    text-align: center;
+    font-family: "Lily Script One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: white;
+    font-size: 45px;
+    position: relative;
+    top: -400px;
+}
+
+.imAv {
+    position: relative;
+    top: -370px;
+    border-radius: 10px;
+    border: 2px solid white;
+}
+
+.imAm {
+    width: 50px;
+}
+
+
+.col1 {
+    color: rgb(215, 49, 104);
+}
+
+.photos {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.des-im {
+    text-align: center;
+}
+
+.des-im p {
+    margin-top: -350px;
+}
+
+.col2 {
+    color: rebeccapurple;
+}
+
+.col3 {
+    color: rgb(41, 41, 243)
+}
+
+.col4 {
+    color: rgb(124, 52, 52);
+}
+
+.col5 {
+    color: rgb(232, 25, 25);
+}
+
+.ptexte {
+    margin: 0px;
+}

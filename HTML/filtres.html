@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>page pour le filtres des recherches</title>
+    <link rel="stylesheet" href="../CSS/pagf.css">
+    <script src="../JS/pagf.js"></script>
+</head>
+<body> 
+  <header>
+    <div class="logo">
+    <img src="../images/logo.jpg" alt="Logo FindMyRoom" class="logo-img">
+    <div class="logo-texte">FindMy<span>Room</span></div>
+    </div>
+
+    <div class="titre-centre">Filtres</div>
+    <nav >
+      <ul>
+        <li><a href="../HTML/acceuil.html">Accueil</a></li>
+        <li ><a href="../HTML/contact.html">Contact</a></li>
+        <li ><a href="../HTML/A_propos.html">À propos</a></li>
+      </ul>
+    </nav>
+  </header>
+   <section class="section" id="localite">
+    <h1 class="text"><em>Filtrez vos recherches selon vos préférences </em></h1>
+    <form id="filterForm" onsubmit="event.preventDefault(); return validateAndFilter();">
+      <div id="errorprix" ></div>
+      <div id="errordistance" ></div>
+        <p>
+        <label  id="px" ><strong style="font-size: 30px;">Prix maximale:</strong></label>
+        <input type="text" id="prix_max_input" placeholder="entrez le montant maximal en franc CFA" >
+        <span id="erreurPrix" style="color: red; display: none;">Veuillez entrer un nombre valide pour la distance.</span>
+        </p>
+        <p>
+        <label id="dis"><strong style="font-size: 30px;">Distance maximale:</strong></label>
+        <input type="text" id="distance_max_input"  name="distance_maximal" placeholder="distance maximale par rapport au campus" required>
+        <span id="erreurDistance" style="color: red; display: none;">Veuillez entrer un nombre valide pour la distance.</span>
+        </p>
+        <p>
+          
+        <label ><strong style="font-size: 30px;">Type:</strong></label>
+        <input type="radio" name="choix" value="" id="radioTout" checked>
+        <label for="radioTout">Tout</label>
+        <input type="radio" name="choix" value="Studio" id="radioStudio">Studio
+        <input type="radio" name="choix" value="Chambre" id="radioChambre">Chambre
+        <input type="radio" name="choix" value="Colocation" id="radioColocation">Colocation
+        <input type="radio" name="choix" value="Meublés" id="radioMeubles">Meublés
+        </p>
+        <label > Trier par :</label>
+        <select id="order_prix_select" size="1">
+          <option value="croissant">Prix croissant</option>
+          <option value="decroissant">Prix decroissant</option>
+        </select>
+        <select id="order_distance_select" size="1">
+            <option value="croissante">distance croissante</option>
+            <option  value="decroissante">distance décroissante </option>
+        </select> <br>
+        <div class="buttons-container">
+            <button type="button" id="filterButton">Filtrer</button>
+            <button type="button" id="resetButton">Réinitialiser</button>
+        </div>
+  </form>
+  </section>
+      <!-- <h2 class="resultats">Resultats:</h2> -->
+      <h2 class="resultats">Resultats:</h2>
+      <div id="resultats_optrouver" style="display: none; color: red; text-align: center; font-size: 20px; margin-top: 20px;">
+        Aucune chambre ne correspond à vos critères.
+      </div>
+      <div class="conteneur" id="photo">
+          <div class="list_room">
+            <div class="room" id="sanar" data-price="20000" data-distance="150" data-type="Chambre">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c1.png" alt="photo d'une chambre" style="width: 150px ; ">
+                <h3 class="name">Sanar</h3>
+                <h4 class="Prix"> 20.000 frc</h4>
+                <h5> 150 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Sanar-peulh" data-price="30000" data-distance="200" data-type="Studio">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c2.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar-peulh</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance"> 200 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Boudiouk" data-price="30000" data-distance="50" data-type="Colocation">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c3.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Boudiouk</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance"> 50 km du Campus</h5>
+              </a>
+              </div>
+            <div class="room" id="sanar" data-price="35000" data-distance="180" data-type="Chambre">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c4.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance"> 180 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Boudiouk" data-price="40000" data-distance="75" data-type="Meublés">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c5.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Boudiouk</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance"> 75 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="sanar" data-price="25000" data-distance="120" data-type="Chambre">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c6.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix" > 30.000 frc</h4>
+                <h5 class="Distance" > 120 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Sanar-peulh" data-price="45000" data-distance="220" data-type="Colocation">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c7.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar-peulh</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance"> 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="sanar" data-price="30000" data-distance="220" data-type="Studio">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c8.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix" > 30.000 frc</h4>
+                <h5 class="Distance"> 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Boudiouk" data-price="28000" data-distance="220" data-type="Chambre">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c9.png"  alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Boudiouk</h3>
+                <h4 class="Prix"> 28.000 frc</h4>
+                <h5 class="Distance"> 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="sanar" data-price="32000" data-distance="220" data-type="Meublés">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c10.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix"> 32.000 frc</h4>
+                <h5 class="Distance"> 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Boudiouk" data-price="30000" data-distance="220" data-type="Studio">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c11.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Boudiouk</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance"> 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="sanar" data-price="27000" data-distance="220" data-type="Colocation">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c12.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix"> 27.000 frc</h4>
+                <h5 class="Distance"> 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Sanar-peulh" data-price="31000" data-distance="220" data-type="Chambre">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c13.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar-peulh</h3>
+                <h4 class="Prix"> 31.000 frc</h4>
+                <h5 class="Distance"> 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="sanar" data-price="29000" data-distance="220" data-type="Studio">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c14.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix"> 29.000 frc</h4>
+                <h5 class="Distance"> 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Boudiouk" data-price="33000" data-distance="220" data-type="Meublés">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c15.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Boudiouk</h3>
+                <h4 class="Prix"> 33.000 frc</h4>
+                <h5 class="Distance"> 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Sanar" data-price="36000" data-distance="220" data-type="Colocation">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c16.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix"> 36.000 frc</h4>
+                <h5 class="Distance"> 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Sanar-peulh" data-price="30000" data-distance="220" data-type="Chambre">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c17.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar-peulh</h3>
+                <h4 class="Prix" > 30.000 frc</h4>
+                <h5 class="Distance" > 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Sanar" data-price="40000" data-distance="220" data-type="Studio">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c18.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix" > 40.000 frc</h4>
+                <h5 class="Distance" > 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Boudiouk" data-price="25000" data-distance="220" data-type="Meublés">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c19.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Boudiouk</h3>
+                <h4 class="Prix" > 25.000 frc</h4>
+                <h5 class="Distance" > 220 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="sanar" data-price="28000" data-distance="190" data-type="Chambre">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c20.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix"> 28.000 frc</h4>
+                <h5 class="Distance"> 190 km du Campus</h4>
+              </a>
+            </div>
+            <div class="room" id="Sanar-peulh" data-price="30000" data-distance="105" data-type="Studio">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c21.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names" >Sanar-peulh</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance" > 105 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="sanar" data-price="30000" data-distance="160" data-type="Colocation">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c22.png"  alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance"> 160 km du Campus</h4>
+              </a>
+            </div>
+            <div class="room" id="Sanar-peulh" data-price="30000" data-distance="65" data-type="Chambre">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c23.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar-peulh</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance" > 65 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Sanar-peulh" data-price="30000" data-distance="140" data-type="Meublés">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c24.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar-peulh</h3>
+                <h4 class="Prix" > 30.000 frc</h4>
+                <h5 class="Distance"> 140 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Boudiouk" data-price="40000" data-distance="55" data-type="Studio">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c25.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Boudiouk</h3>
+                <h4 class="Prix"> 40.000 frc</h4>
+                <h5 class="Distance"> 55 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Sanar-peulh" data-price="15000" data-distance="15" data-type="Chambre">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c26.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar-peulh</h3>
+                <h4 class="Prix"> 15.000 frc</h4>
+                <h5 class="Distance" > 15 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Boudiouk" data-price="35000" data-distance="25" data-type="Colocation">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c27.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Boudiouk</h3>
+                <h4 class="Prix" > 35.000 frc</h4>
+                <h5 class="Distance"> 25 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Boudiouk" data-price="25000" data-distance="125" data-type="Studio">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c28.png"   alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Boudiouk</h3>
+                <h4 class="Prix" > 25.000 frc</h4>
+                <h5 class="Distance" > 125 km du Campus</h4>
+              </a>
+            </div>
+            <div class="room" id="Sanar" data-price="30000" data-distance="10" data-type="Chambre">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c29.png"  alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Sanar</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance">10 km du Campus</h5>
+              </a>
+            </div>
+            <div class="room" id="Boudiouk" data-price="30000" data-distance="5" data-type="Meublés">
+              <a class="room-link" href="formulaire.html">
+                <img src="../images/c30.png" alt="photo d'une chambre" style="width: 150px ;">
+                <h3 class="names">Boudiouk</h3>
+                <h4 class="Prix"> 30.000 frc</h4>
+                <h5 class="Distance"> 5 km du Campus</h5>
+              </a>
+            </div>
+        </div>
+            <p id="resultats_optrouver" style="display: none; text-align: center; font-size: 1.2em; color: red;">Aucun résultat ne correspond à vos critères de recherche.</p>
+      <script>
+          document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const localite = params.get("localite");
+            const allRooms = document.querySelectorAll('.room');
+            const resultats_optrouver = document.getElementById('resultats_optrouver');
+            let foundMatch = false;
+
+            if (localite) {
+              const liste_localite = ["sanar", "sanar-peulh", "boudiouk"];
+              
+              if (liste_localite.includes(localite.toLowerCase())) {
+                allRooms.forEach(room => {
+                  if (room.id.toLowerCase() === localite.toLowerCase()) {
+                    room.style.display = 'block';
+                    foundMatch = true;
+                  } else {
+                    room.style.display = 'none';
+                  }
+                });
+              } else {
+                allRooms.forEach(room => {
+                  room.style.display = 'none';
+                });
+                resultats_optrouver.style.display = 'block';
+                foundMatch = true; 
+              }
+
+              if (!foundMatch && liste_localite.includes(localite.toLowerCase())) {
+                resultats_optrouver.style.display = 'block';
+              } else if (foundMatch && !liste_localite.includes(localite.toLowerCase())) {
+              } else if (!foundMatch) { 
+                allRooms.forEach(room => {
+                    room.style.display = 'none';
+                });
+                resultats_optrouver.style.display = 'block';
+              }
+
+            } else {
+              allRooms.forEach(room => {
+                room.style.display = 'block';
+              });
+              resultats_optrouver.style.display = 'none';
+            }
+
+            if (localite && !foundMatch) {
+                resultats_optrouver.style.display = 'block';
+            }
+          });
+      </script>
+    <footer>
+      <div class="Pied">
+        <a href="https://www.facebook.com/profile.php?id=61577837213265" target="_blank">
+          <img src="../images/facebook1.png" alt="tiktok" style="width: 30px;">Facebook
+        </a>
+        <a href="https://www.instagram.com/findm_yroom" target="_blank">
+          <img src="../images/instagram1.png" alt="instagram" style="width: 30px;">Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/youssoupha-mbaye-ndiaye-867549327/" target="_blank">
+        <img src="../images/linkedin.png" alt="linkedin" style="width: 30px;">Linkedin
+        </a>
+        <a href="https://wa.me/221777215473" target="_blank">
+        <img src="../images/whatsapp1.png" alt="WhatsApp" style="width: 24px;"> WhatsApp
+        </a>
+      </div>  
+    </footer>
+</body>
+</html>
